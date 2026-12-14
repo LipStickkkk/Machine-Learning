@@ -49,6 +49,20 @@
 
 `load_data.py` ใช้ `kagglehub` ดาวน์โหลดชุดข้อมูล [samnikolas/eeg-dataset](https://www.kaggle.com/datasets/samnikolas/eeg-dataset) อัตโนมัติ การดาวน์โหลดอาจต้องตั้งค่าบัญชี Kaggle และยอมรับเงื่อนไขการใช้งานชุดข้อมูลก่อน
 
+## ภาพประกอบ
+
+ตัวอย่างสัญญาณดิบจากชุดข้อมูล EEG:
+
+![ตัวอย่างสัญญาณ EEG](figures/1_raw_signal.png)
+
+การกระจายของคุณลักษณะที่สกัดจากสัญญาณ:
+
+![การกระจายของคุณลักษณะ EEG](figures/2_feature_boxplot.png)
+
+ผล Elbow method และ Silhouette score สำหรับเปรียบเทียบจำนวนกลุ่ม:
+
+![Elbow method และ Silhouette score](figures/3_elbow.png)
+
 ## ไฟล์ผลลัพธ์
 
 สคริปต์จะสร้างไฟล์ข้อมูลและผลการวิเคราะห์ใน `results/` เช่น
