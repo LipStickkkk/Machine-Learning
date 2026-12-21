@@ -58,12 +58,21 @@ Decision Tree แบ่งข้อมูลด้วยเงื่อนไข
 
 แนะนำ Python 3.12 รันคำสั่งจากโฟลเดอร์ `ML-03-Classification`
 
-```bash
+Windows PowerShell
+
+```powershell
 python -m venv .venv
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-# macOS หรือ Linux
-# source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m unittest discover -v
+python run_proj.py
+```
+
+macOS หรือ Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -v
 python run_proj.py
