@@ -1,0 +1,31 @@
+{
+  "thresholds_kw": [
+    0.3916444566514757,
+    1.4054223378499342
+  ],
+  "best_params": {
+    "max_depth": 12,
+    "min_samples_leaf": 40,
+    "criterion": "gini",
+    "random_state": 42
+  },
+  "best_validation_f1_macro": 0.7830689639048124,
+  "sklearn_version": "1.10.0",
+  "splits": {
+    "train": {
+      "rows": 20490,
+      "start": "2006-12-16 18:00:00",
+      "end": "2009-04-21 10:00:00"
+    },
+    "validation": {
+      "rows": 6830,
+      "start": "2009-04-21 11:00:00",
+      "end": "2010-02-05 03:00:00"
+    },
+    "test": {
+      "rows": 6831,
+      "start": "2010-02-05 04:00:00",
+      "end": "2010-11-26 20:00:00"
+    }
+  }
+}
