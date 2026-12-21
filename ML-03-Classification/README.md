@@ -4,7 +4,7 @@
 
 ## ข้อมูลนำเข้า
 
-ใช้ [Individual Household Electric Power Consumption](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption) จาก UCI ซึ่งมีข้อมูลหนึ่งครัวเรือนในฝรั่งเศส 2,075,259 แถว วัดทุกนาทีระหว่างปี 2006–2010 โดยดาวน์โหลดจาก UCI อัตโนมัติ
+ใช้ [Individual Household Electric Power Consumption](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption) จาก UCI ซึ่งมีข้อมูลหนึ่งครัวเรือนในฝรั่งเศส 2,075,259 แถว วัดทุกนาทีระหว่างปี 2006–2010 โดยใช้ข้อมูลรายชั่วโมงที่จัดเตรียมจาก UCI
 
 - `Global_active_power` เป็นกำลังไฟฟ้าเฉลี่ยหน่วย kW ใช้สร้างคำตอบของแต่ละชั่วโมง
 - `Global_reactive_power`, `Voltage` และ `Sub_metering_1` ถึง `Sub_metering_3` ใช้เป็นคุณลักษณะของชั่วโมงเดียวกัน
@@ -56,29 +56,39 @@ Decision Tree แบ่งข้อมูลด้วยเงื่อนไข
 
 ## วิธีใช้งาน
 
-แนะนำ Python 3.12 รันคำสั่งจากโฟลเดอร์ `ML-03-Classification`
+แนะนำ Python 3.12 เปิดเทอร์มินัลในโฟลเดอร์ `ML-03-Classification` แล้วใช้คำสั่งตามระบบ
 
-Windows PowerShell
+Windows PowerShell ใช้ตัวแปลภาษาจาก virtual environment โดยตรง
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m unittest discover -v
-python run_proj.py
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe run_proj.py
 ```
 
 macOS หรือ Linux
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest discover -v
-python run_proj.py
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -v
+.venv/bin/python run_proj.py
 ```
 
-ครั้งแรกต้องเชื่อมต่ออินเทอร์เน็ตเพื่อดาวน์โหลดข้อมูลลง `data/household_power.zip` ไฟล์ดิบไม่ถูกเก็บใน Git ผลลัพธ์จะถูกเขียนลง `result_csv/`, `result_plot/` และ `model/`
+ค่าเริ่มต้นใช้ข้อมูลรายชั่วโมงที่เตรียมไว้ใน `data/hourly_uci.csv.gz` จึงไม่ต้องดาวน์โหลดข้อมูลดิบระหว่างการทดลอง การติดตั้งไลบรารียังต้องใช้อินเทอร์เน็ต
+
+ไฟล์นี้สร้างจากข้อมูล UCI โดยลบแถวที่ขาดค่าที่ใช้ หาค่าเฉลี่ยรายชั่วโมง และเก็บชั่วโมงที่มีข้อมูลอย่างน้อย 45 นาที ข้อมูลอยู่ภายใต้ CC BY 4.0 ตามแหล่งอ้างอิงด้านล่าง
+
+หากต้องการอ่านข้อมูลดิบจาก UCI อีกครั้ง ให้ใช้คำสั่งต่อไปนี้ ระบบจะใช้ไฟล์ ZIP ที่แคชไว้หรือดาวน์โหลดเมื่อยังไม่มี
+
+```powershell
+.\.venv\Scripts\python.exe run_proj.py --refresh-data
+```
+
+บน macOS หรือ Linux ใช้ `.venv/bin/python run_proj.py --refresh-data`
+
+ผลลัพธ์จะถูกเขียนลง `result_csv/`, `result_plot/` และ `model/`
 
 ## โครงสร้างไฟล์
 

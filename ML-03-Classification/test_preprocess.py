@@ -4,9 +4,18 @@ import numpy as np
 import pandas as pd
 
 from preprocess import FEATURES, label_power, prepare
+from load_data import MEASUREMENTS, read_hourly
 
 
 class PreprocessTests(unittest.TestCase):
+    def test_bundled_data(self):
+        frame = read_hourly()
+        self.assertEqual(len(frame), 34151)
+        self.assertTrue(frame.index.is_monotonic_increasing)
+        self.assertFalse(frame.index.has_duplicates)
+        self.assertTrue(frame[MEASUREMENTS].notna().all().all())
+        self.assertTrue((frame["minutes"] >= 45).all())
+
     def test_threshold_boundaries(self):
         self.assertEqual(list(label_power(np.array([0, 1, 2, 3, 4]), (1, 3))),
                          ["Low", "Low", "Medium", "Medium", "High"])
