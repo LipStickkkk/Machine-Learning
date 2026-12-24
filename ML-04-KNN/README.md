@@ -26,14 +26,14 @@
 
 ## วิธีติดตั้งและใช้งาน
 
-ใช้ Python 3.10 ขึ้นไป ดาวน์โหลดชุดข้อมูลจาก [Kaggle](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set) แล้วเปิด terminal ที่โฟลเดอร์ `ML-04-KNN`:
+ใช้ Python 3.10 ขึ้นไป ดาวน์โหลดชุดข้อมูลจาก [Kaggle](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set) แล้วเปิด terminal ที่โฟลเดอร์ `ML-04-KNN` จากนั้นติดตั้งแพ็กเกจ:
 
 ```bash
 python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-วางไฟล์ TXT ที่แตกจากชุดข้อมูลไว้ใน `_data/` แล้วรัน:
+วางไฟล์ TXT ที่แตกจากชุดข้อมูลไว้ใน `_data/` แล้วเรียกโปรแกรม:
 
 ```bash
 python KNN_main.py --data _data/household_power_consumption.txt
@@ -45,7 +45,9 @@ python KNN_main.py --data _data/household_power_consumption.txt
 python KNN_main.py --data _data/household_power_consumption.zip
 ```
 
-ไฟล์ ZIP ต้องมี `household_power_consumption.txt` อยู่ภายใน ตัวชุดข้อมูลไม่ได้เก็บใน repository เนื่องจากมีขนาดใหญ่และเป็นข้อมูลจากแหล่งภายนอก บน Windows สามารถใช้คำสั่งนี้หลังเปิด virtual environment:
+ไฟล์ ZIP ต้องมี `household_power_consumption.txt` อยู่ภายใน ตัวชุดข้อมูลไม่ได้เก็บใน repository เนื่องจากมีขนาดใหญ่และเป็นข้อมูลจากแหล่งภายนอก
+
+บน Windows สามารถใช้ Python ใน virtual environment โดยตรง:
 
 ```powershell
 .\.venv\Scripts\python.exe KNN_main.py --data _data\household_power_consumption.txt
@@ -56,10 +58,6 @@ python KNN_main.py --data _data/household_power_consumption.zip
 ```text
 ML-04-KNN/
 |-- KNN_main.py          # จุดเริ่มรัน
-|-- main.py              # wrapper รองรับชื่อเดิม
-|-- power_data.py        # wrapper รองรับชื่อเดิม
-|-- knn_model.py         # wrapper รองรับชื่อเดิม
-|-- visualize.py         # wrapper รองรับชื่อเดิม
 |-- README.md
 |-- requirements.txt
 |-- .gitignore
@@ -71,15 +69,14 @@ ML-04-KNN/
 |-- _evaluation/         # คะแนนและ confusion matrix
 |-- _plot_result/        # ผังงานและกราฟผลทดลอง
 |-- _result/             # ผลทำนายชุดทดสอบ
-|-- figures/             # สำเนากราฟสำหรับเปิดดู
-`-- results/             # สำเนาผล CSV สำหรับเปิดดู
+`-- _data/               # วางชุดข้อมูลในเครื่อง ไม่อัปโหลดขึ้น Git
 ```
 
-implementation หลักอยู่ใน `_code/` และสั่งรันผ่าน `KNN_main.py` ผลหลักถูกเก็บในโฟลเดอร์ที่ขึ้นต้นด้วย `_`; `figures/` และ `results/` เป็นสำเนาที่โปรแกรมอัปเดตพร้อมกันเมื่อรันใหม่
+implementation หลักอยู่ใน `_code/` และสั่งรันผ่าน `KNN_main.py` ผลลัพธ์จะถูกเขียนลง `_evaluation/`, `_plot_result/` และ `_result/` เมื่อรันใหม่
 
 ## ผลการทดลอง
 
-จากการรันกับชุดข้อมูลนี้ เลือก K = **19** และประเมินกับข้อมูล test จำนวน 6,831 ชั่วโมง
+ผลจากชุดข้อมูลและวิธีแบ่งตามเวลาที่ใช้ในการทดลอง เลือก K = **19** และประเมินกับข้อมูล test จำนวน 6,831 ชั่วโมง
 
 | ตัวชี้วัดชุดทดสอบ | ผล |
 | --- | ---: |
@@ -95,10 +92,10 @@ implementation หลักอยู่ใน `_code/` และสั่งร�
 | ปานกลางค่อนไปสูง | 74.68% | 63.83% | 68.83% | 2,010 |
 | สูง | 76.12% | 75.89% | 76.00% | 1,298 |
 
-จุดแบ่งคลาสจากชุดฝึกคือ 0.321, 0.823 และ 1.649 kW คลาสต่ำมี F1 ต่ำที่สุด แสดงว่ารูปแบบของบางคลาสมีความใกล้เคียงกัน ผลนี้มาจากบ้านหนึ่งหลังและช่วงทดสอบชุดเดียว จึงไม่ควรสรุปแทนบ้านอื่น และไม่ได้ระบุพฤติกรรมหรืออุปกรณ์ของบุคคลใด
+จุดแบ่งคลาสจากชุดฝึกคือ 0.321, 0.823 และ 1.649 kW คลาสต่ำมี F1 ต่ำที่สุดที่ 46.09% แสดงว่ารูปแบบของบางคลาสมีความใกล้เคียงกัน ผลนี้มาจากบ้านหนึ่งหลังและช่วงทดสอบชุดเดียว จึงไม่ควรสรุปแทนบ้านอื่น และไม่ได้ระบุพฤติกรรมหรืออุปกรณ์ของบุคคลใด
 
 `_evaluation/summary.csv` เก็บคะแนนรวมและจุดแบ่งคลาส, `_evaluation/validation_k_scores.csv` เก็บคะแนนแต่ละ K, `_evaluation/per_class_metrics.csv` เก็บผลรายคลาส, `_evaluation/confusion_matrix.csv` เก็บจำนวนผลทำนาย และ `_result/test_predictions.csv` เก็บค่าจริงเทียบค่าทำนาย
 
 ## แหล่งข้อมูล
 
-Hebrail, G. and Berard, A. (2006), *Individual Household Electric Power Consumption*, UCI Machine Learning Repository, [DOI: 10.24432/C58K54](https://doi.org/10.24432/C58K54). หน้าโหลดข้อมูล: [Kaggle dataset](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set).
+ข้อมูลต้นฉบับ: Hebrail, G. and Berard, A. (2006), *Individual Household Electric Power Consumption*, UCI Machine Learning Repository, [DOI: 10.24432/C58K54](https://doi.org/10.24432/C58K54). หน้าโหลดข้อมูลที่ใช้คือ [Kaggle dataset](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set).
